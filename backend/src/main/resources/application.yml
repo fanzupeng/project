@@ -1,0 +1,71 @@
+# =====================================================================
+# 全局配置（各环境公共部分）；环境差异见 application-dev / application-prod
+# =====================================================================
+spring:
+  application:
+    name: health-consultation
+  profiles:
+    active: dev
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  # 缓存后端：redis（测试环境用 simple 内存缓存）
+  cache:
+    type: redis
+
+server:
+  port: 8080
+
+# ------------------------- MyBatis-Plus ------------------------------
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.health.consultation.domain.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted          # 全局逻辑删除
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# ------------------------- JWT ---------------------------------------
+jwt:
+  # HS256 密钥，至少 32 字节；生产环境务必通过环境变量 JWT_SECRET 覆盖
+  secret: ${JWT_SECRET:change-me-this-secret-key-and-keep-it-safe-in-production!}
+  expire-minutes: ${JWT_EXPIRE_MINUTES:1440}
+
+# ------------------------- 大模型统一接入层 ---------------------------
+# 通过 llm.provider 一键切换：deepseek | zhipu
+# 密钥均从环境变量注入，禁止硬编码到仓库
+llm:
+  provider: ${LLM_PROVIDER:deepseek}
+  # 主提供商失败时自动降级到备用提供商（default fallback-provider 为另一个）
+  fallback-enabled: ${LLM_FALLBACK_ENABLED:true}
+  fallback-provider: ${LLM_FALLBACK_PROVIDER:}
+  # 连接 / 读取 / 响应 超时（秒）
+  timeout-seconds: ${LLM_TIMEOUT_SECONDS:30}
+  deepseek:
+    base-url: ${LLM_DEEPSEEK_BASE_URL:https://api.deepseek.com}
+    api-key: ${LLM_DEEPSEEK_API_KEY:}
+    model: ${LLM_DEEPSEEK_MODEL:deepseek-chat}
+  zhipu:
+    base-url: ${LLM_ZHIPU_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+    api-key: ${LLM_ZHIPU_API_KEY:}
+    model: ${LLM_ZHIPU_MODEL:glm-4-flash}
+
+# ------------------------- WebSocket ---------------------------------
+websocket:
+  chat:
+    path: /ws/chat
+  # 心跳检测间隔（秒）：周期性扫描连接活跃度
+  heartbeat-interval-seconds: ${WS_HEARTBEAT_INTERVAL:15}
+  # 心跳超时（秒）：超过该时长无消息则自动断开
+  heartbeat-timeout-seconds: ${WS_HEARTBEAT_TIMEOUT:60}
+
+# ------------------------- CORS --------------------------------------
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

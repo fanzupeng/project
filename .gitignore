@@ -1,0 +1,22 @@
+# Java
+backend/target/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Env / Secrets
+.env.local
+*.local
+
+# Logs
+logs/
+*.log

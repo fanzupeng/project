@@ -1,0 +1,160 @@
+/* ============================================================
+   全局样式
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #303133;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 通用页面容器 */
+.page-container {
+  padding: 20px;
+}
+
+/* 文本省略 */
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   打字机光标
+   ============================================================ */
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Markdown 渲染正文（AI 气泡内）
+   ============================================================ */
+.markdown-body {
+  line-height: 1.7;
+  word-break: break-word;
+  font-size: 14px;
+
+  p {
+    margin: 0.4em 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0.6em 0 0.4em;
+    line-height: 1.4;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5em;
+    margin: 0.4em 0;
+  }
+
+  blockquote {
+    margin: 0.4em 0;
+    padding: 0.2em 1em;
+    border-left: 3px solid #dcdfe6;
+    color: #606266;
+    background: #f7f8fa;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 0.5em 0;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border: 1px solid #dcdfe6;
+    padding: 6px 10px;
+    text-align: left;
+  }
+
+  th {
+    background: #f7f8fa;
+  }
+
+  pre {
+    background: #f6f8fa;
+    border-radius: 6px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    margin: 0.5em 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    background: #f0f2f5;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 13px;
+  }
+
+  pre code {
+    background: transparent;
+    padding: 0;
+    color: #24292e;
+  }
+
+  img {
+    max-width: 100%;
+    border-radius: 4px;
+  }
+
+  a {
+    color: #409eff;
+  }
+}
+
+/* ============================================================
+   消息列表自定义滚动条（聊天/留痕）
+   ============================================================ */
+.slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c0c4cc transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c0c4cc;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.health.consultation.mapper.ConsultationSessionMapper">
+
+    <!-- 按用户分页查询问诊会话（倒序） -->
+    <select id="selectPageByUser" resultType="com.health.consultation.domain.entity.ConsultationSession">
+        SELECT id, session_code, user_id, template_id, symptom_desc, answers_json,
+               start_time, end_time, final_dept_id, dept_name, risk_level,
+               summary, report_status, status, create_time, update_time
+        FROM consultation_session
+        WHERE deleted = 0
+          AND user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+</mapper>

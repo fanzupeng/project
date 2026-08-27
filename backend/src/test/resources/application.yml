@@ -1,0 +1,57 @@
+# =====================================================================
+# 测试环境配置：H2 内存库（MySQL 兼容模式），无需本地 MySQL / Redis
+# =====================================================================
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+  # 测试用内存缓存（无需本地 Redis），RedisTemplate 由 @MockBean 替换
+  cache:
+    type: simple
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.health.consultation.domain.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: change-me-this-secret-key-and-keep-it-safe-in-production!
+  expire-minutes: 1440
+
+llm:
+  provider: deepseek
+  fallback-enabled: false
+  timeout-seconds: 5
+  deepseek:
+    base-url: https://api.deepseek.com
+    api-key: dummy-test-key
+    model: deepseek-chat
+  zhipu:
+    base-url: https://open.bigmodel.cn/api/paas/v4
+    api-key: dummy-test-key
+    model: glm-4-flash
+
+websocket:
+  chat:
+    path: /ws/chat
+  heartbeat-interval-seconds: 15
+  heartbeat-timeout-seconds: 60
+
+cors:
+  allowed-origins: http://localhost:5173
